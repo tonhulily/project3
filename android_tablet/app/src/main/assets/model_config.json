@@ -1,0 +1,154 @@
+{
+  "checkpoint": "results/r3_multiroi_tb4_split42/best.pt",
+  "rois": [
+    "face",
+    "eyes",
+    "mouth",
+    "jaw"
+  ],
+  "input_sizes": {
+    "face": [
+      224,
+      224
+    ],
+    "eyes": [
+      224,
+      448
+    ],
+    "mouth": [
+      224,
+      224
+    ],
+    "jaw": [
+      224,
+      448
+    ]
+  },
+  "pos_tokens": {
+    "face": 256,
+    "eyes": 512,
+    "mouth": 256,
+    "jaw": 512
+  },
+  "threshold": 0.52255243,
+  "test": {
+    "frame": {
+      "accuracy": 0.9436,
+      "apcer": 0.0367,
+      "bpcer": 0.0881
+    },
+    "video": {
+      "accuracy": 0.9598,
+      "apcer": 0.0248,
+      "bpcer": 0.0682
+    }
+  },
+  "detector": {
+    "file": "yunet.onnx",
+    "input": 640,
+    "score_threshold": 0.7,
+    "nms_iou": 0.3,
+    "min_eye_distance": 30,
+    "max_side": 640,
+    "decide_min_eye_distance": 80
+  },
+  "unsure_band": 0.1,
+  "template": [
+    [
+      38.29460144042969,
+      51.6963005065918
+    ],
+    [
+      73.53179931640625,
+      51.501399993896484
+    ],
+    [
+      56.02519989013672,
+      71.73660278320312
+    ],
+    [
+      41.54930114746094,
+      92.3655014038086
+    ],
+    [
+      70.72989654541016,
+      92.2041015625
+    ]
+  ],
+  "roi_rects": {
+    "face": {
+      "rect": [
+        -10,
+        -14,
+        122,
+        118
+      ],
+      "crop": [
+        448,
+        448
+      ]
+    },
+    "eyes": {
+      "rect": [
+        4,
+        26,
+        108,
+        78
+      ],
+      "crop": [
+        448,
+        224
+      ]
+    },
+    "mouth": {
+      "rect": [
+        24,
+        64,
+        88,
+        128
+      ],
+      "crop": [
+        224,
+        224
+      ]
+    },
+    "jaw": {
+      "rect": [
+        4,
+        96,
+        108,
+        148
+      ],
+      "crop": [
+        448,
+        224
+      ]
+    }
+  },
+  "max_faces": 3,
+  "capture_frames": 4,
+  "capture_gap_ms": 300,
+  "capture_timeout_ms": 6000,
+  "session": {
+    "far_target": 0.01,
+    "t": 0.12136225271999952,
+    "q": 0.3,
+    "frames": 8,
+    "conflict_high": 0.9,
+    "conflict_low": 0.2,
+    "conflict_share": 0.5,
+    "test": {
+      "far": 0.0124,
+      "frr": 0.1023,
+      "attack_accepted": 2,
+      "n_attack": 161,
+      "live_rejected": 9,
+      "n_live": 88
+    }
+  },
+  "encoders": {
+    "224x224": "encoder_224x224.onnx",
+    "224x448": "encoder_224x448.onnx"
+  },
+  "encoder_weights": "encoder_weights.bin"
+}

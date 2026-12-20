@@ -1,0 +1,36 @@
+# môi trường, bộ nhớ đệm
+.venv/
+__pycache__/
+.hf_cache/
+.tmp*/
+.avd/
+.idea/
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# dữ liệu, mô hình, kết quả chạy
+data/
+results/
+demo_outputs/
+mobile_models/
+*.pt
+*.onnx
+*.bin
+*.zip
+*.apk
+
+# bản điện thoại và công cụ chỉ dùng cho bản này
+/android/
+/FaceAntiSpoof_Android/
+/tools/check_mobile.py
+
+# báo cáo, đánh giá
+/bao_cao/
+/*.md
+!/README.md
+/tools/paper_eval.py
+/tools/eval_zalo.py
+
+*.bat
